@@ -97,6 +97,12 @@ export default function Header({ lang, nav, titles }: Props) {
           <Link href={href("/contact")} className={linkClass("/contact")}>
             {nav.contact}
           </Link>
+          <a
+            href="/test/"
+            className="rounded-full bg-sun px-4 py-2 text-[14px] font-semibold text-ink transition-colors hover:bg-brand hover:text-white"
+          >
+            {nav.levelTestShort}
+          </a>
         </nav>
 
         <div className="flex items-center gap-3">
