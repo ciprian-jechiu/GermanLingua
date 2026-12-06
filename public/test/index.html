@@ -330,7 +330,6 @@
           <div class="err" data-for="email"></div>
         </div>
       </div>
-      <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
       <div class="start-actions">
         <p class="consent">Trimițând datele, ești de acord să te contactăm în legătură cu rezultatul testului. Nu trimitem spam.</p>
         <button class="btn btn-brand" type="submit">
@@ -995,7 +994,6 @@ function show(id) {
 /* ---------- Start ---------- */
 $("#startForm").addEventListener("submit", (e) => {
   e.preventDefault();
-  if ($("#website").value) return; // capcană pentru roboți
   const v = {
     firstName: $("#firstName").value.trim(),
     lastName: $("#lastName").value.trim(),
