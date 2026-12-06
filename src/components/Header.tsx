@@ -183,6 +183,11 @@ export default function Header({ lang, nav, titles }: Props) {
                 {item.label}
               </Link>
             ))}
+            {/* pagina testului e o pagină separată (/test/), de aceea e link simplu */}
+            <a href="/test/" onClick={() => setOpen(false)} className="flex items-center justify-between gap-3 border-b border-line py-4">
+              {nav.levelTest}
+              <span className="rounded-full bg-sun px-2.5 py-1 text-xs font-bold text-ink">{nav.free}</span>
+            </a>
           </nav>
 
           {[

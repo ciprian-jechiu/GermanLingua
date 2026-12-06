@@ -13,6 +13,8 @@ const ro = {
     specialized: "Germana specializată",
     about: "Despre noi",
     contact: "Contacte",
+    levelTest: "Test de aflare a nivelului",
+    free: "gratuit",
     enroll: "Vreau la curs",
     menu: "Meniu",
     language: "Limba",

@@ -15,6 +15,8 @@ const ru: Dict = {
     specialized: "Специализированный немецкий",
     about: "О нас",
     contact: "Контакты",
+    levelTest: "Тест на определение уровня",
+    free: "бесплатно",
     enroll: "Хочу на курс",
     menu: "Меню",
     language: "Язык",
