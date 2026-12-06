@@ -2,14 +2,14 @@
 Q = {
 "A1": [
  ("Gramatică", "Ich ___ aus Moldawien.", "", ["komme", "kommst", "kommt", "kommen"], "La persoana „ich”, verbul primește terminația -e: ich komme."),
- ("Conversație", "„Guten Morgen! Wie geht es Ihnen?” — Ce răspunzi?", "", ["Danke, gut. Und Ihnen?", "Ich heiße Ana.", "Ich wohne in Chișinău.", "Es ist acht Uhr."], "„Wie geht es Ihnen?” înseamnă „Ce mai faceți?”, deci răspunsul firesc e „Danke, gut”."),
+ ("Conversație", "„Guten Morgen! Wie geht es Ihnen?” — Was antworten Sie?", "", ["Danke, gut. Und Ihnen?", "Ich heiße Ana.", "Ich wohne in Chișinău.", "Es ist acht Uhr."], "„Wie geht es Ihnen?” înseamnă „Ce mai faceți?”, deci răspunsul firesc e „Danke, gut”."),
  ("Articol", "Das ist ___ Tisch.", "", ["der", "die", "das", "den"], "„Tisch” (masă) este masculin: der Tisch."),
- ("Ora", "„Es ist halb neun.” Cât e ceasul?", "", ["8:30", "9:30", "9:15", "8:15"], "„halb neun” = jumătate până la nouă, adică 8:30."),
+ ("Ora", "„Es ist halb neun.” Wie spät ist es?", "", ["8:30", "9:30", "9:15", "8:15"], "„halb neun” = jumătate până la nouă, adică 8:30."),
  ("Gramatică", "Wir ___ Studenten.", "", ["sind", "seid", "ist", "bin"], "Verbul „sein” la „wir” este „sind”."),
  ("Acuzativ", "Ich habe ___ Bruder.", "", ["einen", "ein", "eine", "einem"], "După „haben” urmează acuzativul; „Bruder” e masculin: einen Bruder."),
  ("Întrebări", "___ wohnst du? – In Bălți.", "", ["Wo", "Wer", "Was", "Wann"], "Răspunsul este un loc, deci întrebarea este „Wo?” (Unde?)."),
  ("Negație", "Ich trinke ___ Kaffee, ich trinke Tee.", "", ["keinen", "nicht", "kein", "keine"], "Substantivul se neagă cu „kein”; „Kaffee” e masculin la acuzativ: keinen."),
- ("Lectură", "Pe ușa unui magazin scrie: „Heute geschlossen”. Ce înseamnă?", "", ["Azi magazinul nu lucrează.", "Azi totul e mai ieftin.", "Azi magazinul lucrează mai mult.", "Azi intrarea e prin spate."], "„geschlossen” = închis, „heute” = azi."),
+ ("Lectură", "An der Tür eines Geschäfts steht: „Heute geschlossen”. Was bedeutet das?", "", ["Heute kann man dort nicht einkaufen.", "Heute ist alles billiger.", "Heute ist das Geschäft länger geöffnet.", "Heute ist der Eingang hinten."], "„geschlossen” = închis, „heute” = azi."),
 ],
 "A2": [
  ("Perfect", "Gestern ___ ich ins Kino gegangen.", "", ["bin", "habe", "war", "hatte"], "Verbele de mișcare (gehen, fahren) formează perfectul cu „sein”: ich bin gegangen."),
@@ -20,7 +20,7 @@ Q = {
  ("Ordinea cuvintelor", "Ich lerne Deutsch, weil ich in Deutschland ___.", "", ["arbeiten möchte", "möchte arbeiten", "arbeite möchte", "möchte ich arbeiten"], "După „weil”, verbul conjugat merge la finalul propoziției: … arbeiten möchte."),
  ("Prepoziții", "Im Sommer fahren wir ___ Meer.", "", ["ans", "nach", "in", "auf"], "La mare = „ans Meer” (an + das)."),
  ("Verbe reflexive", "Ich freue ___ auf das Wochenende.", "", ["mich", "mir", "sich", "dich"], "„sich freuen” la persoana „ich” are pronumele „mich”."),
- ("Lectură", "De ce scrie Tom acest mesaj?", "„Hallo Mara, ich kann heute leider nicht kommen, ich bin krank. Können wir uns am Freitag treffen? LG Tom”", ["Vrea să mute întâlnirea pe vineri.", "O invită pe Mara la o petrecere.", "Vineri nu are timp.", "Azi se simte foarte bine."], "Tom e bolnav azi și propune să se vadă vineri."),
+ ("Lectură", "Warum schreibt Tom diese Nachricht?", "„Hallo Mara, ich kann heute leider nicht kommen, ich bin krank. Können wir uns am Freitag treffen? LG Tom”", ["Er möchte das Treffen auf Freitag verschieben.", "Er lädt Mara zu einer Party ein.", "Er hat am Freitag keine Zeit.", "Er fühlt sich heute sehr gut."], "Tom e bolnav azi și propune să se vadă vineri."),
 ],
 "B1": [
  ("Conjuncții", "___ ich Zeit habe, lese ich gern.", "", ["Wenn", "Wann", "Ob", "Als"], "„wenn” = când (de fiecare dată, condiție). „wann” se folosește doar în întrebări."),
@@ -31,7 +31,7 @@ Q = {
  ("Verbe cu prepoziție", "Ich interessiere mich ___ Geschichte.", "", ["für", "an", "über", "auf"], "„sich interessieren für” — a fi interesat de ceva."),
  ("Infinitiv cu zu", "Es ist wichtig, jeden Tag ein bisschen ___.", "", ["zu üben", "üben", "übt", "geübt"], "După „Es ist wichtig, …” urmează infinitivul cu „zu”."),
  ("Vocabular", "Ich habe den Termin beim Arzt leider ___. Kann ich einen neuen bekommen?", "", ["vergessen", "vergeben", "verloren", "verlassen"], "„einen Termin vergessen” = a uita de o programare."),
- ("Lectură", "Ce este adevărat?", "„Die Stadtbibliothek ist ab dem 1. März wegen Renovierung für zwei Monate geschlossen. Bücher können in dieser Zeit in der Filiale am Bahnhof zurückgegeben werden.”", ["În aprilie cărțile se pot returna la filiala de la gară.", "Biblioteca se închide definitiv din martie.", "În martie e închisă filiala de la gară.", "În martie se pot împrumuta cărți la biblioteca centrală."], "Biblioteca e închisă două luni (martie–aprilie); cărțile se returnează la filiala de la gară."),
+ ("Lectură", "Was ist richtig?", "„Die Stadtbibliothek ist ab dem 1. März wegen Renovierung für zwei Monate geschlossen. Bücher können in dieser Zeit in der Filiale am Bahnhof zurückgegeben werden.”", ["Im April kann man Bücher in der Filiale am Bahnhof zurückgeben.", "Die Bibliothek schließt ab März für immer.", "Im März ist die Filiale am Bahnhof geschlossen.", "Im März kann man in der Stadtbibliothek Bücher ausleihen."], "Biblioteca e închisă două luni (martie–aprilie); cărțile se returnează la filiala de la gară."),
 ],
 "B2": [
  ("Prepoziții cu genitiv", "___ des schlechten Wetters fand das Konzert statt.", "", ["Trotz", "Wegen", "Während", "Statt"], "Vremea era rea și totuși concertul a avut loc: „trotz” (în ciuda)."),
@@ -42,11 +42,11 @@ Q = {
  ("Expresii", "Die Firma hat eine wichtige Entscheidung ___.", "", ["getroffen", "gemacht", "genommen", "gestellt"], "Expresia fixă este „eine Entscheidung treffen” (a lua o decizie)."),
  ("Vorbire indirectă", "In der Zeitung steht: Der Minister erklärte, er ___ von dem Problem nichts gewusst.", "", ["habe", "haben", "hätten", "habest"], "În vorbirea indirectă se folosește Konjunktiv I: er habe … gewusst."),
  ("Stil formal", "Ich ___ Sie, mir die Unterlagen bis Montag zuzusenden.", "", ["bitte", "frage", "fordere", "wünsche"], "Într-o scrisoare formală: „Ich bitte Sie, …” (Vă rog să …)."),
- ("Lectură", "De ce aleg firmele modelele hibride?", "„Obwohl das Homeoffice vielen Beschäftigten mehr Flexibilität bietet, berichten Studien zunehmend von sozialer Isolation. Unternehmen setzen daher verstärkt auf hybride Modelle.”", ["Pentru că munca de acasă poate duce la izolare socială.", "Pentru că angajații nu vor flexibilitate.", "Pentru că munca de acasă a fost interzisă.", "Pentru că studiile recomandă doar munca de acasă."], "Textul spune că munca de acasă poate izola oamenii, de aceea („daher”) firmele aleg modele hibride."),
+ ("Lectură", "Warum setzen Unternehmen auf hybride Modelle?", "„Obwohl das Homeoffice vielen Beschäftigten mehr Flexibilität bietet, berichten Studien zunehmend von sozialer Isolation. Unternehmen setzen daher verstärkt auf hybride Modelle.”", ["Weil Homeoffice zu sozialer Isolation führen kann.", "Weil die Beschäftigten keine Flexibilität wollen.", "Weil Homeoffice verboten wurde.", "Weil Studien nur Homeoffice empfehlen."], "Textul spune că munca de acasă poate izola oamenii, de aceea („daher”) firmele aleg modele hibride."),
 ],
 "C1": [
  ("Expresii idiomatice", "Mit seinem Vorschlag hat er bei der Chefin offene Türen ___.", "", ["eingerannt", "eingeschlagen", "aufgerissen", "zugemacht"], "„offene Türen einrennen” = a propune ceva cu care celălalt era deja de acord."),
- ("Stil nominal", "Care variantă înseamnă același lucru ca „Nachdem der Vertrag unterzeichnet worden war, …”?", "", ["Nach der Unterzeichnung des Vertrags …", "Bei der Unterzeichnung des Vertrags …", "Vor der Unterzeichnung des Vertrags …", "Mit der Unterzeichnung dem Vertrag …"], "„nachdem” (după ce) devine „nach + substantiv” la genitiv: nach der Unterzeichnung des Vertrags."),
+ ("Stil nominal", "Welche Formulierung bedeutet dasselbe wie „Nachdem der Vertrag unterzeichnet worden war, …”?", "", ["Nach der Unterzeichnung des Vertrags …", "Bei der Unterzeichnung des Vertrags …", "Vor der Unterzeichnung des Vertrags …", "Mit der Unterzeichnung dem Vertrag …"], "„nachdem” (după ce) devine „nach + substantiv” la genitiv: nach der Unterzeichnung des Vertrags."),
  ("Vocabular avansat", "Die Ergebnisse der Studie sind nicht ___ auf andere Länder übertragbar.", "", ["ohne Weiteres", "ohne Weiteren", "mit Weiterem", "im Weiteren"], "„ohne Weiteres” = pur și simplu, fără probleme."),
  ("Conjuncții", "Er hat die Stelle nicht bekommen, ___ er hervorragend qualifiziert war.", "", ["obgleich", "sodass", "indem", "sofern"], "„obgleich” = deși (registru elevat pentru „obwohl”)."),
 ],
