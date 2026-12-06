@@ -109,7 +109,8 @@ $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
 $mailSent = false;
 
 // copie către școală
-$school = "<p style='font-family:Arial;font-size:15px'><b>Test de nivel completat</b><br>Nume: {$h($first)} {$h($last)}<br>Email: {$h($email)}<br>Nivel: <b>$level</b><br>Greșeli: " . count($mistakes) . " din 40</p>" . $html;
+$testLang = (($d['lang'] ?? '') === 'ru') ? 'rusă' : 'română';
+$school = "<p style='font-family:Arial;font-size:15px'><b>Test de nivel completat</b><br>Limba paginii: $testLang<br>Nume: {$h($first)} {$h($last)}<br>Email: {$h($email)}<br>Nivel: <b>$level</b><br>Greșeli: " . count($mistakes) . " din 40</p>" . $html;
 @mail('hallo@germanlingua.md', $enc("Test de nivel: $first $last — $level"), $school,
     "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: " . $enc('GermanLingua') . " <hallo@germanlingua.md>\r\nReply-To: $email\r\n",
     '-f hallo@germanlingua.md');

@@ -98,7 +98,7 @@ export default function Header({ lang, nav, titles }: Props) {
             {nav.contact}
           </Link>
           <a
-            href="/test/"
+            href={lang === "ru" ? "/test/ru/" : "/test/"}
             className="whitespace-nowrap rounded-full bg-sun px-4 py-2 text-[14px] font-semibold text-ink transition-colors hover:bg-brand hover:text-white"
           >
             {nav.levelTestShort}
@@ -190,7 +190,7 @@ export default function Header({ lang, nav, titles }: Props) {
               </Link>
             ))}
             {/* pagina testului e o pagină separată (/test/), de aceea e link simplu */}
-            <a href="/test/" onClick={() => setOpen(false)} className="flex items-center justify-between gap-3 border-b border-line py-4">
+            <a href={lang === "ru" ? "/test/ru/" : "/test/"} onClick={() => setOpen(false)} className="flex items-center justify-between gap-3 border-b border-line py-4">
               {nav.levelTest}
               <span className="rounded-full bg-sun px-2.5 py-1 text-xs font-bold text-ink">{nav.free}</span>
             </a>

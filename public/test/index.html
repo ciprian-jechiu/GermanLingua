@@ -50,6 +50,8 @@
   .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: .04em; }
   .logo img { height: 40px; width: auto; }
   .logo span b { color: var(--brand); }
+  .lang-switch { order: 3; flex: none; text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+  .lang-switch:hover { border-color: var(--ink); }
   .top-progress { flex: 1; max-width: 420px; display: none; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
   .top-progress.show { display: flex; }
   .bar { flex: 1; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
@@ -266,6 +268,7 @@
     <a class="logo" href="https://germanlingua.md/ro/">
       <svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><rect x="3" y="2" width="24" height="10" rx="2" fill="#2d2018"/><rect x="3" y="12" width="24" height="10" fill="#c4122f"/><rect x="3" y="22" width="24" height="10" rx="2" fill="#ffd25a"/><path d="M9 32v6l3-2 3 2v-6" fill="#c4122f"/></svg><span>GERMAN<b>LINGUA</b></span>
     </a>
+    <a class="lang-switch" href="/test/ru/">RU</a>
     <div class="top-progress" id="topProgress">
       <span class="txt" id="progressText">Întrebarea 0 din 0</span>
       <div class="bar"><i id="progressBar"></i></div>
@@ -982,7 +985,7 @@ async function finish() {
     const res = await fetch(RESULT_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...s, answers: state.answers }),
+      body: JSON.stringify({ ...s, lang: document.documentElement.lang, answers: state.answers }),
     });
     data = await res.json();
     if (!res.ok || !data.ok) throw 0;
