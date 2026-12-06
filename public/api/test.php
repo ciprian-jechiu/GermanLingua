@@ -104,14 +104,14 @@ $html = "<!doctype html><html><body style='margin:0;background:#fffaf0;font-fami
 
 $enc = fn($s) => '=?UTF-8?B?' . base64_encode($s) . '?=';
 $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
-    . "From: " . $enc('GermanLingua') . " <noreply@germanlingua.md>\r\nReply-To: hallo@germanlingua.md\r\n";
-$mailSent = @mail($email, $enc("Rezultatul testului tău de germană: $level"), $html, $headers, '-f noreply@germanlingua.md');
+    . "From: " . $enc('GermanLingua') . " <hallo@germanlingua.md>\r\nReply-To: hallo@germanlingua.md\r\n";
+$mailSent = @mail($email, $enc("Rezultatul testului tău de germană: $level"), $html, $headers, '-f hallo@germanlingua.md');
 
 // copie către școală
 $school = "<p style='font-family:Arial;font-size:15px'><b>Test de nivel completat</b><br>Nume: {$h($first)} {$h($last)}<br>Email: {$h($email)}<br>Nivel: <b>$level</b><br>Greșeli: " . count($mistakes) . " din 40</p>" . $html;
 @mail('hallo@germanlingua.md', $enc("Test de nivel: $first $last — $level"), $school,
-    "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: " . $enc('GermanLingua') . " <noreply@germanlingua.md>\r\nReply-To: $email\r\n",
-    '-f noreply@germanlingua.md');
+    "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: " . $enc('GermanLingua') . " <hallo@germanlingua.md>\r\nReply-To: $email\r\n",
+    '-f hallo@germanlingua.md');
 
 // statistici
 @file_put_contents("$root/gl-events.csv",
