@@ -13,7 +13,7 @@ $days = max(1, min(365, (int)($_GET['zile'] ?? 30)));
 $since = date('Y-m-d H:i:s', time() - $days * 86400);
 $names = [
     'form_submit' => 'Formulare trimise', 'phone_click' => 'Apeluri telefonice', 'whatsapp_click' => 'WhatsApp',
-    'telegram_click' => 'Telegram', 'email_click' => 'Email', 'social_click' => 'Facebook / Instagram',
+    'telegram_click' => 'Telegram', 'email_click' => 'Email', 'social_click' => 'Facebook / Instagram', 'level_test' => 'Teste de nivel',
 ];
 $byEvent = array_fill_keys(array_keys($names), 0);
 $bySource = [];

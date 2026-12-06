@@ -401,7 +401,7 @@
           <h3 id="nextTitle">Următorul pas</h3>
           <p id="nextText"></p>
           <div class="row">
-            <a class="btn btn-brand" id="nextCta" href="https://germanlingua.md/ro/enroll/">Vreau la curs</a>
+            <a class="btn btn-brand" id="nextCta" href="/ro/enroll/">Vreau la curs</a>
             <a class="btn btn-ghost" href="https://wa.me/37368390114" target="_blank" rel="noopener">Scrie-ne pe WhatsApp</a>
           </div>
         </div>
@@ -428,7 +428,6 @@
    explain (explicația în română, pentru verificarea detaliată pe email).
    La fiecare întrebare elevul poate alege și „Nu știu”, ca să nu ghicească.
    ===================================================================== */
-const PASS_PERCENT = 60; // un nivel e „trecut” de la 60% răspunsuri corecte
 
 const LEVELS = [
   { id: "A1", name: "Început",   desc: "Cuvinte și propoziții de bază din viața de zi cu zi.", course: "a1" },
@@ -438,6 +437,7 @@ const LEVELS = [
   { id: "C1", name: "Expert",    desc: "Nuanțe, expresii idiomatice, stil elevat.",             course: "c1" },
 ];
 
+// Răspunsurile corecte nu sunt în pagină: testul se corectează pe server (/api/test.php).
 const QUESTIONS = {
  "A1": [
   {
@@ -449,9 +449,7 @@ const QUESTIONS = {
     "kommen",
     "kommst",
     "komme"
-   ],
-   "answer": 3,
-   "explain": "La persoana „ich”, verbul primește terminația -e: ich komme."
+   ]
   },
   {
    "type": "Conversație",
@@ -462,9 +460,7 @@ const QUESTIONS = {
     "Es ist acht Uhr.",
     "Ich wohne in Chișinău.",
     "Ich heiße Ana."
-   ],
-   "answer": 0,
-   "explain": "„Wie geht es Ihnen?” înseamnă „Ce mai faceți?”, deci răspunsul firesc e „Danke, gut”."
+   ]
   },
   {
    "type": "Articol",
@@ -475,9 +471,7 @@ const QUESTIONS = {
     "die",
     "das",
     "den"
-   ],
-   "answer": 0,
-   "explain": "„Tisch” (masă) este masculin: der Tisch."
+   ]
   },
   {
    "type": "Ora",
@@ -488,9 +482,7 @@ const QUESTIONS = {
     "9:15",
     "8:30",
     "9:30"
-   ],
-   "answer": 2,
-   "explain": "„halb neun” = jumătate până la nouă, adică 8:30."
+   ]
   },
   {
    "type": "Gramatică",
@@ -501,9 +493,7 @@ const QUESTIONS = {
     "bin",
     "seid",
     "sind"
-   ],
-   "answer": 3,
-   "explain": "Verbul „sein” la „wir” este „sind”."
+   ]
   },
   {
    "type": "Acuzativ",
@@ -514,9 +504,7 @@ const QUESTIONS = {
     "ein",
     "einen",
     "einem"
-   ],
-   "answer": 2,
-   "explain": "După „haben” urmează acuzativul; „Bruder” e masculin: einen Bruder."
+   ]
   },
   {
    "type": "Întrebări",
@@ -527,9 +515,7 @@ const QUESTIONS = {
     "Wer",
     "Wo",
     "Was"
-   ],
-   "answer": 2,
-   "explain": "Răspunsul este un loc, deci întrebarea este „Wo?” (Unde?)."
+   ]
   },
   {
    "type": "Negație",
@@ -540,9 +526,7 @@ const QUESTIONS = {
     "keine",
     "nicht",
     "kein"
-   ],
-   "answer": 0,
-   "explain": "Substantivul se neagă cu „kein”; „Kaffee” e masculin la acuzativ: keinen."
+   ]
   },
   {
    "type": "Lectură",
@@ -553,9 +537,7 @@ const QUESTIONS = {
     "Heute kann man dort nicht einkaufen.",
     "Heute ist das Geschäft länger geöffnet.",
     "Heute ist der Eingang hinten."
-   ],
-   "answer": 1,
-   "explain": "„geschlossen” = închis, „heute” = azi."
+   ]
   }
  ],
  "A2": [
@@ -568,9 +550,7 @@ const QUESTIONS = {
     "habe",
     "bin",
     "war"
-   ],
-   "answer": 2,
-   "explain": "Verbele de mișcare (gehen, fahren) formează perfectul cu „sein”: ich bin gegangen."
+   ]
   },
   {
    "type": "Perfect",
@@ -581,9 +561,7 @@ const QUESTIONS = {
     "gemacht",
     "gemachen",
     "macht"
-   ],
-   "answer": 1,
-   "explain": "Participiul verbului regulat „machen” este „gemacht”."
+   ]
   },
   {
    "type": "Dativ",
@@ -594,9 +572,7 @@ const QUESTIONS = {
     "die",
     "der",
     "den"
-   ],
-   "answer": 2,
-   "explain": "Cui dau? — dativ. „Mutter” e feminin: der Mutter."
+   ]
   },
   {
    "type": "Verbe modale",
@@ -607,9 +583,7 @@ const QUESTIONS = {
     "dürft",
     "dürfen",
     "darfst"
-   ],
-   "answer": 0,
-   "explain": "„man” se conjugă ca persoana a 3-a singular: man darf."
+   ]
   },
   {
    "type": "Comparație",
@@ -620,9 +594,7 @@ const QUESTIONS = {
     "am größten",
     "groß",
     "größer"
-   ],
-   "answer": 3,
-   "explain": "Comparativul lui „groß” este „größer” și se folosește cu „als”."
+   ]
   },
   {
    "type": "Ordinea cuvintelor",
@@ -633,9 +605,7 @@ const QUESTIONS = {
     "arbeite möchte",
     "möchte arbeiten",
     "arbeiten möchte"
-   ],
-   "answer": 3,
-   "explain": "După „weil”, verbul conjugat merge la finalul propoziției: … arbeiten möchte."
+   ]
   },
   {
    "type": "Prepoziții",
@@ -646,9 +616,7 @@ const QUESTIONS = {
     "nach",
     "in",
     "auf"
-   ],
-   "answer": 0,
-   "explain": "La mare = „ans Meer” (an + das)."
+   ]
   },
   {
    "type": "Verbe reflexive",
@@ -659,9 +627,7 @@ const QUESTIONS = {
     "mir",
     "sich",
     "dich"
-   ],
-   "answer": 0,
-   "explain": "„sich freuen” la persoana „ich” are pronumele „mich”."
+   ]
   },
   {
    "type": "Lectură",
@@ -672,9 +638,7 @@ const QUESTIONS = {
     "Er fühlt sich heute sehr gut.",
     "Er hat am Freitag keine Zeit.",
     "Er möchte das Treffen auf Freitag verschieben."
-   ],
-   "answer": 3,
-   "explain": "Tom e bolnav azi și propune să se vadă vineri."
+   ]
   }
  ],
  "B1": [
@@ -687,9 +651,7 @@ const QUESTIONS = {
     "Ob",
     "Wenn",
     "Wann"
-   ],
-   "answer": 2,
-   "explain": "„wenn” = când (de fiecare dată, condiție). „wann” se folosește doar în întrebări."
+   ]
   },
   {
    "type": "Conjuncții",
@@ -700,9 +662,7 @@ const QUESTIONS = {
     "Als",
     "Wenn",
     "Ob"
-   ],
-   "answer": 1,
-   "explain": "Pentru o situație unică din trecut se folosește „als”."
+   ]
   },
   {
    "type": "Propoziții relative",
@@ -713,9 +673,7 @@ const QUESTIONS = {
     "der",
     "dem",
     "dessen"
-   ],
-   "answer": 2,
-   "explain": "„helfen” cere dativul, deci pronumele relativ masculin e „dem”."
+   ]
   },
   {
    "type": "Pasiv",
@@ -726,9 +684,7 @@ const QUESTIONS = {
     "hat",
     "wird",
     "worden"
-   ],
-   "answer": 0,
-   "explain": "Pasivul la trecut: wurde + participiu (wurde gebaut)."
+   ]
   },
   {
    "type": "Condițional",
@@ -739,9 +695,7 @@ const QUESTIONS = {
     "werde",
     "wäre",
     "wurde"
-   ],
-   "answer": 0,
-   "explain": "Situație ireală: würde + infinitiv (würde machen)."
+   ]
   },
   {
    "type": "Verbe cu prepoziție",
@@ -752,9 +706,7 @@ const QUESTIONS = {
     "an",
     "auf",
     "über"
-   ],
-   "answer": 0,
-   "explain": "„sich interessieren für” — a fi interesat de ceva."
+   ]
   },
   {
    "type": "Infinitiv cu zu",
@@ -765,9 +717,7 @@ const QUESTIONS = {
     "zu üben",
     "üben",
     "geübt"
-   ],
-   "answer": 1,
-   "explain": "După „Es ist wichtig, …” urmează infinitivul cu „zu”."
+   ]
   },
   {
    "type": "Vocabular",
@@ -778,9 +728,7 @@ const QUESTIONS = {
     "vergessen",
     "vergeben",
     "verloren"
-   ],
-   "answer": 1,
-   "explain": "„einen Termin vergessen” = a uita de o programare."
+   ]
   },
   {
    "type": "Lectură",
@@ -791,9 +739,7 @@ const QUESTIONS = {
     "Die Bibliothek schließt ab März für immer.",
     "Im März kann man in der Stadtbibliothek Bücher ausleihen.",
     "Im April kann man Bücher in der Filiale am Bahnhof zurückgeben."
-   ],
-   "answer": 3,
-   "explain": "Biblioteca e închisă două luni (martie–aprilie); cărțile se returnează la filiala de la gară."
+   ]
   }
  ],
  "B2": [
@@ -806,9 +752,7 @@ const QUESTIONS = {
     "Trotz",
     "Wegen",
     "Statt"
-   ],
-   "answer": 1,
-   "explain": "Vremea era rea și totuși concertul a avut loc: „trotz” (în ciuda)."
+   ]
   },
   {
    "type": "Conectori",
@@ -819,9 +763,7 @@ const QUESTIONS = {
     "deshalb",
     "sonst",
     "außerdem"
-   ],
-   "answer": 0,
-   "explain": "Contrast: a învățat mult, totuși n-a promovat — „trotzdem”."
+   ]
   },
   {
    "type": "Pasiv cu verb modal",
@@ -832,9 +774,7 @@ const QUESTIONS = {
     "einreichen werden",
     "eingereicht worden",
     "eingereicht haben"
-   ],
-   "answer": 0,
-   "explain": "Pasiv cu verb modal: modal + participiu + werden."
+   ]
   },
   {
    "type": "Participiu ca adjectiv",
@@ -845,9 +785,7 @@ const QUESTIONS = {
     "gestiegenen",
     "gestiegen",
     "steigende"
-   ],
-   "answer": 1,
-   "explain": "Participiul folosit ca adjectiv se declină: die gestiegenen Preise."
+   ]
   },
   {
    "type": "Construcții",
@@ -858,9 +796,7 @@ const QUESTIONS = {
     "wie",
     "als",
     "so"
-   ],
-   "answer": 0,
-   "explain": "Construcția fixă: je … desto (cu cât … cu atât)."
+   ]
   },
   {
    "type": "Expresii",
@@ -871,9 +807,7 @@ const QUESTIONS = {
     "genommen",
     "gemacht",
     "getroffen"
-   ],
-   "answer": 3,
-   "explain": "Expresia fixă este „eine Entscheidung treffen” (a lua o decizie)."
+   ]
   },
   {
    "type": "Vorbire indirectă",
@@ -884,9 +818,7 @@ const QUESTIONS = {
     "haben",
     "habe",
     "habest"
-   ],
-   "answer": 2,
-   "explain": "În vorbirea indirectă se folosește Konjunktiv I: er habe … gewusst."
+   ]
   },
   {
    "type": "Stil formal",
@@ -897,9 +829,7 @@ const QUESTIONS = {
     "frage",
     "bitte",
     "wünsche"
-   ],
-   "answer": 2,
-   "explain": "Într-o scrisoare formală: „Ich bitte Sie, …” (Vă rog să …)."
+   ]
   },
   {
    "type": "Lectură",
@@ -910,9 +840,7 @@ const QUESTIONS = {
     "Weil Homeoffice zu sozialer Isolation führen kann.",
     "Weil die Beschäftigten keine Flexibilität wollen.",
     "Weil Studien nur Homeoffice empfehlen."
-   ],
-   "answer": 1,
-   "explain": "Textul spune că munca de acasă poate izola oamenii, de aceea („daher”) firmele aleg modele hibride."
+   ]
   }
  ],
  "C1": [
@@ -925,9 +853,7 @@ const QUESTIONS = {
     "zugemacht",
     "aufgerissen",
     "eingeschlagen"
-   ],
-   "answer": 0,
-   "explain": "„offene Türen einrennen” = a propune ceva cu care celălalt era deja de acord."
+   ]
   },
   {
    "type": "Stil nominal",
@@ -938,9 +864,7 @@ const QUESTIONS = {
     "Nach der Unterzeichnung des Vertrags …",
     "Mit der Unterzeichnung dem Vertrag …",
     "Bei der Unterzeichnung des Vertrags …"
-   ],
-   "answer": 1,
-   "explain": "„nachdem” (după ce) devine „nach + substantiv” la genitiv: nach der Unterzeichnung des Vertrags."
+   ]
   },
   {
    "type": "Vocabular avansat",
@@ -951,9 +875,7 @@ const QUESTIONS = {
     "ohne Weiteren",
     "im Weiteren",
     "ohne Weiteres"
-   ],
-   "answer": 3,
-   "explain": "„ohne Weiteres” = pur și simplu, fără probleme."
+   ]
   },
   {
    "type": "Conjuncții",
@@ -964,9 +886,7 @@ const QUESTIONS = {
     "sofern",
     "indem",
     "obgleich"
-   ],
-   "answer": 3,
-   "explain": "„obgleich” = deși (registru elevat pentru „obwohl”)."
+   ]
   }
  ]
 };
@@ -975,7 +895,7 @@ const DONT_KNOW = -1;
 
 /* Unde se trimite rezultatul (email către elev + școală).
    Pe site va fi /api/test.php; dacă e gol, rezultatul se arată doar pe ecran. */
-const RESULT_ENDPOINT = "";
+const RESULT_ENDPOINT = "/api/test.php";
 
 /* ===================================================================== */
 
@@ -1079,28 +999,29 @@ $("#nextBtn").addEventListener("click", () => {
 });
 
 /* ---------- Rezultat ---------- */
-function score() {
-  const perLevel = LEVELS.map((l, li) => {
-    const correct = l.questions.filter((q, qi) => state.answers[li][qi] === q.answer).length;
-    return { id: l.id, correct, total: l.questions.length, pct: Math.round((correct / l.questions.length) * 100) };
-  });
-  // nivelul = cel mai înalt nivel trecut fără „goluri” sub el
-  let reached = -1;
-  for (let i = 0; i < perLevel.length; i++) {
-    if (perLevel[i].pct >= PASS_PERCENT) reached = i; else break;
-  }
-  return { perLevel, reached };
-}
-
 async function finish() {
   $("#sending").classList.add("show");
-  const { perLevel, reached } = score();
   const s = state.student;
-  const levelId = reached >= 0 ? LEVELS[reached].id : "A0";
-  const next = LEVELS[Math.min(reached + 1, LEVELS.length - 1)];
-
-  await new Promise((r) => setTimeout(r, 900));
+  let data;
+  try {
+    const res = await fetch(RESULT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...s, answers: state.answers }),
+    });
+    data = await res.json();
+    if (!res.ok || !data.ok) throw 0;
+  } catch {
+    $("#sending").classList.remove("show");
+    $("#navHint").textContent = "Nu am putut verifica testul. Verifică internetul și apasă din nou.";
+    $("#nextBtn").textContent = "Încearcă din nou";
+    return;
+  }
   $("#sending").classList.remove("show");
+
+  const reached = LEVELS.findIndex((l) => l.id === data.level); // -1 = începător
+  const levelId = reached >= 0 ? data.level : "A0";
+  const next = LEVELS[Math.min(reached + 1, LEVELS.length - 1)];
 
   $("#resHello").textContent = `Felicitări, ${s.firstName}!`;
   $("#resLevel").textContent = levelId;
@@ -1109,56 +1030,26 @@ async function finish() {
     ? `Stăpânești bine nivelul ${levelId}. Cel mai potrivit pas pentru tine este cursul ${reached === LEVELS.length - 1 ? "C1 sau pregătirea pentru examen" : next.id}.`
     : "Nu-i nicio problemă! Cursul A1 te ia de la zero, iar prima lecție este gratuită.";
 
-  $("#mailText").innerHTML = `${RESULT_ENDPOINT ? "Ți-am trimis" : "Vei primi"} la <b>${s.email.replace(/[<>&"']/g, "")}</b> testul verificat întrebare cu întrebare, ca să-ți vezi greșelile.`;
+  const mail = s.email.replace(/[<>&"']/g, "");
+  $("#mailText").innerHTML = data.mailSent
+    ? `Ți-am trimis la <b>${mail}</b> testul verificat întrebare cu întrebare, ca să-ți vezi greșelile.`
+    : `Verificarea detaliată nu a putut fi trimisă acum la <b>${mail}</b>. Te contactăm noi.`;
 
   const target = reached >= LEVELS.length - 1 ? LEVELS[LEVELS.length - 1] : next;
   $("#nextTitle").textContent = `Recomandarea noastră: cursul ${target.id}`;
   $("#nextText").textContent = "Grupe noi încep la fiecare 2 săptămâni. Prima lecție este gratuită — lasă-ne o cerere și te sunăm noi.";
-  $("#nextCta").href = `https://germanlingua.md/ro/courses/${target.course}/`;
+  $("#nextCta").href = `/ro/courses/${target.course}/`;
   $("#nextCta").textContent = `Vreau la cursul ${target.id}`;
 
-  show("screen-result");
+  const note = $("#mailNote");
+  if (data.mailSent) { note.classList.add("ok"); note.textContent = `✅ Verificarea detaliată a fost trimisă la ${s.email}`; }
+  else note.textContent = "Emailul nu a putut fi trimis acum — nivelul tău este cel de mai sus.";
 
-  // animații: inelul și barele
+  show("screen-result");
   const ring = $("#ringFg"), C = 2 * Math.PI * 86;
   ring.style.strokeDasharray = C;
   ring.style.strokeDashoffset = C;
-  requestAnimationFrame(() => setTimeout(() => {
-    ring.style.strokeDashoffset = C * (1 - (reached + 1) / LEVELS.length);
-  }, 120));
-
-  // trimiterea rezultatului pe email
-  const note = $("#mailNote");
-  if (!RESULT_ENDPOINT) {
-    note.textContent = `✉️ Verificarea detaliată va ajunge la ${s.email}`;
-    return;
-  }
-  try {
-    const res = await fetch(RESULT_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...s,
-        level: levelId,
-        perLevel,
-        mistakes: LEVELS.flatMap((l, li) =>
-          l.questions
-            .map((q, qi) => ({ q, a: state.answers[li][qi] }))
-            .filter(({ q, a }) => a !== q.answer)
-            .map(({ q, a }) => ({
-              level: l.id, question: q.text, context: q.context,
-              given: a === DONT_KNOW ? "Nu știu" : q.options[a],
-              correct: q.options[q.answer], explain: q.explain,
-            }))
-        ),
-      }),
-    });
-    if (!res.ok) throw 0;
-    note.classList.add("ok");
-    note.textContent = `✅ Verificarea detaliată a fost trimisă la ${s.email}`;
-  } catch {
-    note.textContent = "Nu am putut trimite emailul acum — nivelul tău este cel de mai sus. Te contactăm noi.";
-  }
+  requestAnimationFrame(() => setTimeout(() => { ring.style.strokeDashoffset = C * (1 - (reached + 1) / LEVELS.length); }, 120));
 }
 </script>
 </body>
