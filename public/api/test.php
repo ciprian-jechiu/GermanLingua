@@ -1,6 +1,6 @@
 <?php
 // Corectează testul de nivel, calculează nivelul și trimite verificarea detaliată pe email
-// (elevului + o copie școlii). Răspunsurile corecte stau pe server, în afara site-ului public:
+// (doar școlii). Răspunsurile corecte stau pe server, în afara site-ului public:
 // /home/<user>/gl-test-key.json
 date_default_timezone_set('Europe/Chisinau');
 header('Content-Type: application/json; charset=utf-8');
@@ -105,7 +105,8 @@ $html = "<!doctype html><html><body style='margin:0;background:#fffaf0;font-fami
 $enc = fn($s) => '=?UTF-8?B?' . base64_encode($s) . '?=';
 $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
     . "From: " . $enc('GermanLingua') . " <hallo@germanlingua.md>\r\nReply-To: hallo@germanlingua.md\r\n";
-$mailSent = @mail($email, $enc("Rezultatul testului tău de germană: $level"), $html, $headers, '-f hallo@germanlingua.md');
+// Elevul își vede nivelul pe ecran; rezultatul detaliat merge doar la școală.
+$mailSent = false;
 
 // copie către școală
 $school = "<p style='font-family:Arial;font-size:15px'><b>Test de nivel completat</b><br>Nume: {$h($first)} {$h($last)}<br>Email: {$h($email)}<br>Nivel: <b>$level</b><br>Greșeli: " . count($mistakes) . " din 40</p>" . $html;
